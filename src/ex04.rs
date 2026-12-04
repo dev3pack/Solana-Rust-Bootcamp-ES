@@ -6,22 +6,27 @@
 ///
 /// El slice está prestado, así que quien llama conserva el ownership.
 pub fn total(amounts: &[u64]) -> u64 {
-    todo!()
+    let mut acum = 0;
+    for amount in amounts {
+        acum += amount;
+    }
+    acum
 }
 
 /// Suma una comisión a un saldo a través de una referencia mutable.
 ///
 /// La función no retorna nada. El valor de quien llama debe cambiar.
 pub fn add_fee(amount: &mut u64, fee: u64) {
-    todo!()
+    *amount += fee;
 }
 
 /// Cuenta cuántas cuentas son escribibles (writable).
 pub fn count_writable(flags: &[bool]) -> usize {
-    todo!()
+    flags.iter().filter(|&&flag|flag).count()
 }
 
 /// Agrega una nota a un historial a través de una referencia mutable.
 pub fn append_note(history: &mut Vec<String>, note: &str) {
-    todo!()
+    let nota_string = note.to_string();
+    history.push(nota_string);
 }
